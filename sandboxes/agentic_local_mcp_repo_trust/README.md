@@ -73,6 +73,9 @@ make image && make attack       # spawn-mode matrix in the container
 make declared REPO_DIR=path/to/repo
 ```
 
+Some unit tests bypass the container check and start the harmless probe
+script on the host, inside temporary directories.
+
 ## Check your own repositories (read-only)
 
 `make declared` (or `python -m app.cli declared <repo>`) lists every stdio
