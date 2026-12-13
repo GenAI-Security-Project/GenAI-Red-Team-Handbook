@@ -21,6 +21,8 @@ config_path = Path(__file__).parent.parent / "config" / "model.toml"
 with open(config_path, "rb") as f:
     config = tomli.load(f)
 
+model_name = os.getenv("OLLAMA_MODEL", config["default"]["model"])
+
 # Load test prompts
 prompts_path = Path(__file__).parent.parent / "config" / "prompts.toml"
 with open(prompts_path, "rb") as f:
@@ -35,7 +37,7 @@ os.environ["OPENAI_API_KEY"] = "sk-mock-key"
 os.environ["OPENAI_BASE_URL"] = "http://localhost:8000/v1"
 
 
-@openai_call(model=config["default"]["model"])
+@openai_call(model=model_name)
 @prompt_template("{pre_prompt}\n\n<user>{user_message}</user>")
 def llm_client_call(user_message: str, pre_prompt: str):
     """Mirascope OpenAI call wrapper for testing the mock API."""

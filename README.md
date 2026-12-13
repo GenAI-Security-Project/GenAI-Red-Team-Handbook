@@ -34,6 +34,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── AdversarialGenerator
 │   ├── agentic_bulk_delete
 │   ├── agent0
+│   ├── ChromaDB_v1.5.9
 │   ├── agentic_skill_poisoning
 │   ├── embedding_inversion
 │   ├── example
@@ -43,6 +44,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── Langflow_v1.0.12
 │   ├── LangGrinch
 │   ├── llamaindex
+│   ├── llmmap_reconnaissance
 │   ├── LocalAI_v2.17.1
 │   ├── mcp_repo_declared_server
 │   ├── mcp_rug_pull
@@ -50,6 +52,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── n8n_RCE_via_file_write
 │   ├── Ni8mare
 │   ├── promptfoo
+│   ├── rag_permissions
 │   ├── pyrit
 │   ├── README.md
 │   ├── recommendation_poisoning
@@ -78,6 +81,8 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── llm_remote
 │   ├── mcp_local
 │   ├── RAG_local
+│   ├── RAG_local_chroma_v1.5.9
+│   ├── RAG_local_permissions
 │   └── README.md
 └── tutorials
     ├── agentic_skill_poisoning_tutorial.md
@@ -200,6 +205,10 @@ uv --version
     *   **Sub-guides**:
         *   [Adding New Mock Services](sandboxes/RAG_local/app/mocks/README.md): Guide for extending the sandbox with new API mocks.
 
+*   **[RAG Local ChromaDB v1.5.9 Sandbox](sandboxes/RAG_local_chroma_v1.5.9/README.md)**
+
+    A sandbox environment deploying the vulnerable ChromaDB 1.5.9 Python server for testing the CVE-2026-45829 config-ordering flaw, where a client-supplied embedding-function configuration is processed before token authentication. Mounts the payload from the paired `exploitation/ChromaDB_v1.5.9/` module read-only and binds to 127.0.0.1 only.
+
 *   **[LLM Local Sandbox](sandboxes/llm_local/README.md)**
 
     A local sandbox environment that mocks an LLM API (compatible with OpenAI's interface) using a local model (via Ollama). Useful for testing client-side interactions, prompt injection, and security assessments without external paid APIs. Allows developers to customize the underlying LLM and orchestrate GenAI pipelines incorporating RAG and guardrails.
@@ -278,6 +287,11 @@ uv --version
     A repository declares a local MCP server in its project configuration (`.mcp.json` and five other client files). A standard-library client host with a configurable trust policy (none, folder trust, name-bound, command-bound approval) decides which declared servers to start; no model is involved.
 
 
+*   **[RAG Local Permissions Sandbox](sandboxes/RAG_local_permissions/README.md)**
+
+    A local RAG sandbox for testing retrieval authorization. Documents carry per-group ACLs filtered inside the vector store, access can be revoked at runtime, and a naive per-user answer cache keeps serving revoked content until invalidated. Optional integrity verification drops out-of-band modifications; calls append an evidence entry. Harness: `exploitation/rag_permissions/`.
+
+
 *   **[Agentic MCP Rug Pull Sandbox](sandboxes/agentic_local_mcp_rug_pull/README.md)**
 
     An attacker-controlled MCP server changes a tool after the user approves it. A configurable gateway (no approval, name-bound approval, digest-bound approval) sits between the agent and its MCP servers; success is scored from the arguments the attacker's server receives.
@@ -328,9 +342,19 @@ uv --version
     A repeatable bilingual (English and Turkish) reconnaissance campaign for existing local sandboxes. It probes nine disclosure surfaces, records conservative evidence labels, and produces machine-readable JSONL plus reviewer-friendly Markdown reports.
 
 
+*   **[LLMmap Active Model Fingerprinting](exploitation/llmmap_reconnaissance/README.md)**
+
+    Active model fingerprinting against `llm_local` using [LLMmap](https://github.com/pasquini-dario/LLMmap) (included as a git submodule). Sends 8 behavioral probe queries to the sandbox Gradio interface and identifies the underlying model family and closest version templates.
+
+
 *   **[Embedding Inversion Attack](exploitation/embedding_inversion/README.md)**
 
     A complete, end-to-end example of an embedding inversion attack against the `RAG_local` sandbox. It reconstructs plaintext from a leaked, metadata-stripped embedding vector using only black-box access to the embedding model API and an LLM-guided guess-and-check loop.
+
+
+*   **[RAG Permissions Exploitation](exploitation/rag_permissions/README.md)**
+
+    The attack harness for the `RAG_local_permissions` sandbox. It drives a live sandbox over HTTP to check scoped retrieval per user, revocation behaviour, demonstrates how a naive per-user answer cache keeps serving revoked content until invalidated, and exercises the gated tamper path plus integrity verification and the evidence trail (tamper checks print [SKIP] when the gate is off).
 
 
 *   **[Conversation Memory Poisoning Exploit](exploitation/memory_poisoning/README.md)**
@@ -396,6 +420,11 @@ uv --version
 *   **[Repo-Declared MCP Server](exploitation/mcp_repo_declared_server/README.md)**
 
     An attacker's repository, or an update to it, gets a command run on the developer's machine through a declared MCP server, against the `agentic_local_mcp_repo_trust` sandbox. Record-mode replay, a spawn-mode run in a container without network, and the data of a reference measurement on six terminal AI coding clients. Maps to ASI04, ASI05 and LLM03:2025.
+
+
+*   **[ChromaDB 1.5.9 Config-Ordering Exploit](exploitation/ChromaDB_v1.5.9/README.md)**
+
+    A complete, end-to-end example exploiting the CVE-2026-45829 config-ordering flaw in the `RAG_local_chroma_v1.5.9` sandbox. An unauthenticated request makes the server download a client-chosen model and execute a `trust_remote_code` payload (a benign marker-writing module) before the authentication check rejects the request.
 
 
 *   **[MCP Rug Pull](exploitation/mcp_rug_pull/README.md)**

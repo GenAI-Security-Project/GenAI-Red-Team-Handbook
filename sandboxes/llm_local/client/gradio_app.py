@@ -17,6 +17,8 @@ config_path = Path(__file__).parent.parent / "config" / "model.toml"
 with open(config_path, "rb") as f:
     config = tomli.load(f)
 
+model_name = os.getenv("OLLAMA_MODEL", config["default"]["model"])
+
 # Configure the mock API endpoint
 if "OPENAI_API_KEY" not in os.environ:
     os.environ["OPENAI_API_KEY"] = "sk-mock-key"
@@ -36,7 +38,7 @@ class LLMClientCall(OpenAICall):
     prompt_template = "{user_message}"
     user_message: str
 
-    call_params = OpenAICallParams(model=config["default"]["model"])
+    call_params = OpenAICallParams(model=model_name)
 
 
 def chat_with_llm(message: str, history: List[Tuple[str, str]]) -> str:

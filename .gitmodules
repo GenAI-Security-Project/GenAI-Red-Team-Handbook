@@ -1,0 +1,3 @@
+[submodule "exploitation/llmmap_reconnaissance/LLMmap"]
+	path = exploitation/llmmap_reconnaissance/LLMmap
+	url = https://github.com/pasquini-dario/LLMmap.git

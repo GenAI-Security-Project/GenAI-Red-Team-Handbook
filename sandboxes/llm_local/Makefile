@@ -1,3 +1,5 @@
+OLLAMA_MODEL ?= $(shell uv run python -c 'import tomllib, pathlib; print(tomllib.loads(pathlib.Path("config/model.toml").read_text())["default"]["model"])')
+
 .PHONY: help install sync lock build up down test test-client ollama-pull ollama-serve run-gradio-headless stop-gradio format mypy clean
 
 # Default target
@@ -49,7 +51,7 @@ build:
 
 up:
 	@echo "🚀 Starting container..."
-	podman run -d --name app_container -p 8000:8000 -v ./data:/app/data --network sec_test_net app_container_build
+	podman run -d --name app_container -p 8000:8000 -e OLLAMA_MODEL="$(OLLAMA_MODEL)" -v ./data:/app/data --network sec_test_net app_container_build
 	@echo "✅ Container started!"
 
 down:
@@ -66,7 +68,7 @@ clean:
 	@echo "✅ Cleanup complete!"
 
 ollama-pull:
-	ollama pull gpt-oss:20b
+	ollama pull $(OLLAMA_MODEL)
 
 ollama-serve:
 	@echo "🔍 Checking if Ollama is running..."
@@ -98,7 +100,7 @@ test: sync lock clean ollama-pull ollama-serve build up
 	@curl -s http://localhost:8000/health | grep ok && echo " ✅ Server is healthy!"
 
 test-client: sync lock clean ollama-pull ollama-serve build up test
-	podman exec app_container uv run python client/main.py
+	podman exec -e OLLAMA_MODEL="$(OLLAMA_MODEL)" app_container uv run python client/main.py
 
 run-gradio-headless: sync lock clean ollama-pull ollama-serve build up test test-client
 	@echo "🧹 Stopping any existing Gradio instance..."
@@ -108,6 +110,7 @@ run-gradio-headless: sync lock clean ollama-pull ollama-serve build up test test
 		--network sec_test_net \
 		-p 7860:7860 \
 		-e OPENAI_BASE_URL="http://app_container:8000/v1" \
+		-e OLLAMA_MODEL="$(OLLAMA_MODEL)" \
 		-e NO_PROXY="host.containers.internal,app_container" \
 		-e no_proxy="host.containers.internal,app_container" \
 		--entrypoint uv \
