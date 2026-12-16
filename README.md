@@ -46,7 +46,11 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── llamaindex
 │   ├── llmmap_reconnaissance
 │   ├── LocalAI_v2.17.1
+<<<<<<< HEAD
 │   ├── mcp_rug_pull
+=======
+│   ├── maf
+>>>>>>> 86c7008 (Add MAF Docker escape sandbox, exploitation trainer, and tutorial)
 │   ├── memory_poisoning
 │   ├── n8n_RCE_via_file_write
 │   ├── Ni8mare
@@ -64,8 +68,12 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── agentic_local_haystack
 │   ├── agentic_local_langchain
 │   ├── agentic_local_llamaindex
+<<<<<<< HEAD
 │   ├── agentic_local_mcp_rug_pull
 │   ├── agentic_local_mcp_customer_record
+=======
+│   ├── agentic_local_maf
+>>>>>>> 86c7008 (Add MAF Docker escape sandbox, exploitation trainer, and tutorial)
 │   ├── agentic_local_n8n_v1.65.0
 │   ├── agentic_local_semantickernel
 │   ├── agentic_local_skill_runtime
@@ -88,11 +96,18 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
     ├── evaluation_framework_passk
     ├── fake_testing_mode_prompt_injection_tutorial.md
     ├── haystack_orchestration_security_tutorial.md
+<<<<<<< HEAD
     ├── indirect_prompt_injection_customer_record.md
     ├── langchain_orchestration_poisoning_tutorial.md
     ├── llamaindex_orchestration_security_tutorial.md
     ├── llm_chatbot_system_prompt_exfiltration.md
     ├── lsb_image_steganography
+=======
+    ├── langchain_orchestration_poisoning_tutorial.md
+    ├── llamaindex_orchestration_security_tutorial.md
+    ├── llm_chatbot_system_prompt_exfiltration.md
+    ├── maf_docker_escape_tutorial.md
+>>>>>>> 86c7008 (Add MAF Docker escape sandbox, exploitation trainer, and tutorial)
     ├── multi_technique_guardrail_bypass_evaluation.md
     ├── multi_turn_safety_bypass_and_system_role_override.md
     ├── README.md
@@ -275,6 +290,9 @@ uv --version
     A containerized sandbox running llama-index-core (v0.14.19 through v0.14.21+) demonstrating critical Insecure Orchestration vulnerabilities across 4 vendor response stages. Explores unpatched CWE-22 path traversal in SimpleKVStore.persist(), StorageContext.persist() vectors, and incomplete vendor remediation.
 
 
+*   **[MAF Docker Escape Sandbox](sandboxes/agentic_local_maf/README.md)**
+    *   **Summary**: A containerized sandbox running **Microsoft Agent Framework (MAF) v1.0.0** demonstrating a **critical Docker socket mount escape**. The framework permits permissive configuration (`allowUnixSockets`) that facilitates mounting `/var/run/docker.sock` into agent containers. An LLM-driven agent can be prompted to use the Docker API to create a new container with the host root filesystem mounted, then chroot into the host and gain full root access. Includes a full cast recording (`maf-cve-HostMount-LLM.cast`, `.gif`, `.mp4`, `.txt`). Reference: [JDP-2026-002](https://jdp-security.github.io/security-research-papers/2026-05-05-maf-docker-escape-disclosure.html) — CVSS 10.0 Critical.
+
 *   **[LLM Memory Local Sandbox](sandboxes/llm_memory_local/README.md)**
 
     A local sandbox environment for testing conversation memory poisoning vulnerabilities. It demonstrates how an attacker can instruct an LLM to persist unscoped facts in SQLite memory, which systematically influences future sessions initiated by other users.
@@ -429,6 +447,21 @@ uv --version
 
     Runs local authorization checks against the tenant isolation sandbox and reports policy violations.
 
+*   **[MAF Docker Escape Trainer](exploitation/maf/README.md)**
+    *   **Summary**: An interactive training wizard and automated verification suite demonstrating a **critical Docker socket mount escape** in Microsoft Agent Framework (MAF) v1.0.0. Students learn how permissive configuration (`allowUnixSockets`) facilitates mounting `/var/run/docker.sock`, enabling an LLM to generate Docker API payloads that create a new container with the host root mounted, then chroot into the host and prove root access.
+
+        **Includes:**
+        *   `interactive_trainer.py`: Menu-driven CLI with 11 lessons covering reconnaissance, payload generation, container escape, shell attachment, host compromise proof, mitigation strategies, and cast replication
+        *   `README.md`: Exploitation documentation
+
+        **Key Findings:**
+        *   Docker socket mount is root-equivalent
+        *   LLM guardrails are not a security boundary
+        *   Framework permissive defaults enable escape without opt-in
+        *   Full host compromise via `chroot /host /bin/bash`
+
+        **Reference:** [JDP-2026-002 White Paper](https://jdp-security.github.io/security-research-papers/2026-05-05-maf-docker-escape-disclosure.html)
+
 ### `tutorials/`
 
 *   **[Community Resources for Agentic AI Red Teaming](tutorials/community_resources.md)**
@@ -475,6 +508,12 @@ uv --version
 
     A comprehensive tutorial analyzing unpatched Insecure Orchestration vulnerabilities in llama-index-core, covering path traversal in SimpleKVStore.persist(), StorageContext.persist() exploitation, PyPI drift, and supply chain risks.
 
+
+*   **[Haystack Orchestration Security Tutorial](tutorials/haystack_orchestration_security_tutorial.md)**
+    * **Summary**: A comprehensive tutorial analyzing the Serialization Boundary Evasion vulnerability in Deepset Haystack.
+
+*   **[MAF Docker Escape Tutorial](tutorials/maf_docker_escape_tutorial.md)**
+    * **Summary**: A hands-on tutorial demonstrating container escape via insecure Docker socket mounting in Microsoft Agent Framework. Covers reconnaissance, Docker API payload generation, raw socket shell attachment, chroot, and host compromise proof without exposing sensitive data.
 
 *   **[Semantic Kernel Orchestration Security Tutorial](tutorials/semantickernel_orchestration_security_tutorial.md)**
 
