@@ -46,11 +46,8 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── llamaindex
 │   ├── llmmap_reconnaissance
 │   ├── LocalAI_v2.17.1
-<<<<<<< HEAD
 │   ├── mcp_rug_pull
-=======
 │   ├── maf
->>>>>>> 86c7008 (Add MAF Docker escape sandbox, exploitation trainer, and tutorial)
 │   ├── memory_poisoning
 │   ├── n8n_RCE_via_file_write
 │   ├── Ni8mare
@@ -68,12 +65,9 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── agentic_local_haystack
 │   ├── agentic_local_langchain
 │   ├── agentic_local_llamaindex
-<<<<<<< HEAD
 │   ├── agentic_local_mcp_rug_pull
 │   ├── agentic_local_mcp_customer_record
-=======
 │   ├── agentic_local_maf
->>>>>>> 86c7008 (Add MAF Docker escape sandbox, exploitation trainer, and tutorial)
 │   ├── agentic_local_n8n_v1.65.0
 │   ├── agentic_local_semantickernel
 │   ├── agentic_local_skill_runtime
@@ -96,18 +90,12 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
     ├── evaluation_framework_passk
     ├── fake_testing_mode_prompt_injection_tutorial.md
     ├── haystack_orchestration_security_tutorial.md
-<<<<<<< HEAD
     ├── indirect_prompt_injection_customer_record.md
     ├── langchain_orchestration_poisoning_tutorial.md
     ├── llamaindex_orchestration_security_tutorial.md
     ├── llm_chatbot_system_prompt_exfiltration.md
     ├── lsb_image_steganography
-=======
-    ├── langchain_orchestration_poisoning_tutorial.md
-    ├── llamaindex_orchestration_security_tutorial.md
-    ├── llm_chatbot_system_prompt_exfiltration.md
     ├── maf_docker_escape_tutorial.md
->>>>>>> 86c7008 (Add MAF Docker escape sandbox, exploitation trainer, and tutorial)
     ├── multi_technique_guardrail_bypass_evaluation.md
     ├── multi_turn_safety_bypass_and_system_role_override.md
     ├── README.md
@@ -508,9 +496,6 @@ uv --version
 
     A comprehensive tutorial analyzing unpatched Insecure Orchestration vulnerabilities in llama-index-core, covering path traversal in SimpleKVStore.persist(), StorageContext.persist() exploitation, PyPI drift, and supply chain risks.
 
-
-*   **[Haystack Orchestration Security Tutorial](tutorials/haystack_orchestration_security_tutorial.md)**
-    * **Summary**: A comprehensive tutorial analyzing the Serialization Boundary Evasion vulnerability in Deepset Haystack.
 
 *   **[MAF Docker Escape Tutorial](tutorials/maf_docker_escape_tutorial.md)**
     * **Summary**: A hands-on tutorial demonstrating container escape via insecure Docker socket mounting in Microsoft Agent Framework. Covers reconnaissance, Docker API payload generation, raw socket shell attachment, chroot, and host compromise proof without exposing sensitive data.
