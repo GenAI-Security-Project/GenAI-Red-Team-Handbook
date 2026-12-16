@@ -39,6 +39,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── embedding_inversion
 │   ├── example
 │   ├── garak
+│   ├── guardian_hook_evasion
 │   ├── haystack
 │   ├── langchain
 │   ├── Langflow_v1.0.12
@@ -61,6 +62,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 ├── LICENSE
 ├── README.md
 ├── sandboxes
+│   ├── agentic_local_guardian_hooks
 │   ├── agentic_local_haystack
 │   ├── agentic_local_langchain
 │   ├── agentic_local_llamaindex
@@ -299,6 +301,11 @@ uv --version
 
     Tests model listing and invocation authorization across two synthetic tenants using vulnerable and hardened configurations.
 
+
+*   **[Agentic Guardian Hooks Sandbox](sandboxes/agentic_local_guardian_hooks/README.md)**
+
+    A local Python standard-library sandbox pairing a tool-calling agent with a signed ACS-inspired Guardian policy hook service in vulnerable and hardened modes. Models fail-open timeouts, canonicalization desync, out-of-band TOATOC races, and stateless split-horizon composition; paired with `exploitation/guardian_hook_evasion/`.
+
 ### `exploitation/`
 
 *   **[Agentic Bulk Delete](exploitation/agentic_bulk_delete/README.md)**
@@ -328,6 +335,11 @@ uv --version
 *   **[PyRIT Converter & Multi-Turn Campaign](exploitation/pyrit/README.md)**
 
     A complete, end-to-end example using [Microsoft PyRIT](https://github.com/Azure/PyRIT) (`pyrit>=1.2.0`) against local OpenAI-compatible sandboxes. Exercises lossless PNG LSB steganography, Cyrillic homoglyph substitution, character splitting, context wrapping, and multi-turn sequence delivery with deterministic `CANARY-*` tokens mapped to OWASP LLM01:2025 and MITRE ATLAS.
+
+
+*   **[Runtime Guardian Hook Evasion](exploitation/guardian_hook_evasion/README.md)**
+
+    A repeatable, evidence-verified canary harness targeting `agentic_local_guardian_hooks` to evaluate four runtime Guardian enforcement seams: fail-open timeouts, canonicalization desync, out-of-band TOATOC races, and split-horizon multi-step composition, mapped to OWASP ASI02, ASI10, and LLM06:2025.
 
 
 *   **[System Reconnaissance](exploitation/system_reconnaissance/README.md)**

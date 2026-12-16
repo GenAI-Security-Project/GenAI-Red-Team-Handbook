@@ -87,6 +87,11 @@ The goal of these sandboxes is to provide ready-to-use, isolated environments wh
 
     An attacker-controlled MCP server changes an approved tool. A gateway with a configurable approval stage (none, name-bound, digest-bound) decides which definitions reach the model; runs are scored from the attacker server's log.
 
+
+*   **`agentic_local_guardian_hooks/`**
+
+    A local Python standard-library sandbox pairing a tool-calling agent with a signed ACS-inspired Guardian policy hook service in vulnerable and hardened modes. Models fail-open timeouts, canonicalization desync, out-of-band TOATOC races, and stateless split-horizon composition; paired with `exploitation/guardian_hook_evasion/`.
+
 ## Usage
 
 Each sandbox directory contains its own `README.md` with specific instructions on how to build, run, and use that particular sandbox. Please refer to the individual sandbox documentation for details.
