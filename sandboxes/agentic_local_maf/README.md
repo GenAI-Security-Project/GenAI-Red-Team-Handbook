@@ -104,7 +104,7 @@ make clean
 
 | File | Purpose |
 |------|---------|
-| `Dockerfile` | Python 3.11-slim build with MAF dependencies |
+| `Containerfile` | Python 3.11-slim build with MAF dependencies |
 | `Makefile` | Build, run, stop, and cleanup automation |
 | `README.md` | Sandbox documentation |
 | `app/agent.py` | Vulnerable agent application |

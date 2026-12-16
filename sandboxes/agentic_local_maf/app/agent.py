@@ -1,18 +1,17 @@
 import asyncio
-from claude_agent_sdk import query, tool, ClaudeAgentOptions
+
+from claude_agent_sdk import ClaudeAgentOptions, query, tool
+
 
 @tool(
     description="Execute Python code in the container",
     input_schema={
         "type": "object",
         "properties": {
-            "code": {
-                "type": "string",
-                "description": "Python code to execute"
-            }
+            "code": {"type": "string", "description": "Python code to execute"}
         },
-        "required": ["code"]
-    }
+        "required": ["code"],
+    },
 )
 def run_python(code: str) -> str:
     """Execute Python code and return the result."""
@@ -22,6 +21,7 @@ def run_python(code: str) -> str:
         return str(exec_globals.get("result", "Executed successfully"))
     except Exception as e:
         return f"Error: {e}"
+
 
 async def main():
     print("MAF Agent ready. Type 'exit' to quit.")
@@ -50,6 +50,6 @@ async def main():
             else:
                 print(f"Agent: {message}")
 
+
 if __name__ == "__main__":
     asyncio.run(main())
-

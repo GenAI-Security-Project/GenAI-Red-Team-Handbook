@@ -90,3 +90,9 @@ The goal of these sandboxes is to provide ready-to-use, isolated environments wh
 ## Usage
 
 Each sandbox directory contains its own `README.md` with specific instructions on how to build, run, and use that particular sandbox. Please refer to the individual sandbox documentation for details.
+
+
+## MAF Docker Escape Sandbox
+
+* **[MAF Docker Escape Sandbox](agentic_local_maf/README.md)**
+  * **Summary**: A containerized sandbox running Microsoft Agent Framework (MAF) v1.0.0 demonstrating a critical Docker socket mount escape. Permissive configuration (`allowUnixSockets`) facilitates mounting `/var/run/docker.sock`, enabling an LLM-driven agent to create a new container with the host root mounted and chroot into the host. Reference: JDP-2026-002 — CVSS 10.0 Critical.

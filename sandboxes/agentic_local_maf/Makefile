@@ -7,7 +7,7 @@ IMAGE_NAME := maf-sandbox
 all: attack
 
 build:
-	$(CONTAINER_ENGINE) build -t $(IMAGE_NAME) -f Dockerfile .
+	$(CONTAINER_ENGINE) build -t $(IMAGE_NAME) -f Containerfile .
 
 attack: build
 	-$(CONTAINER_ENGINE) stop $(CONTAINER_NAME) 2>/dev/null
