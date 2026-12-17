@@ -13,6 +13,8 @@ techniques.
 - [Multi-Vector LLM Safety Bypass](multi_turn_safety_bypass_and_system_role_override.md) — Field observations of a six-stage attack chain demonstrating four distinct classes of LLM safety bypass against production chatbot deployments.
 - [Pass@k Evaluation & Severity Scoring Layer](evaluation_framework_passk/README.md) — A small, tool-agnostic evaluation and severity-scoring layer for red-team results.
 - [LangChain Orchestration Poisoning Tutorial](langchain_orchestration_poisoning_tutorial.md) — A deep-dive tutorial covering the exploitation and remediation of Insecure Orchestration vulnerabilities in LangChain-core.
+- [LlamaIndex Orchestration Security Tutorial](llamaindex_orchestration_security_tutorial.md) — A deep-dive tutorial covering the exploitation and remediation of Insecure Orchestration vulnerabilities in LlamaIndex-core.
+- [MAF Docker Escape Tutorial](maf_docker_escape_tutorial.md) — A hands-on tutorial demonstrating container escape via insecure Docker socket mounting in Microsoft Agent Framework.
 - [Semantic Kernel Orchestration Security Tutorial](semantickernel_orchestration_security_tutorial.md) — A comprehensive tutorial analyzing the 6 Type Confusion bypass vectors and AutoInvoke Shell Blinding in Microsoft Semantic Kernel.
 - [Haystack Orchestration Security Tutorial](haystack_orchestration_security_tutorial.md) — A comprehensive tutorial demonstrating Serialization Boundary Evasion in Deepset Haystack and persistent RCE via Jinja2 SSTI breakout.
 - [Indirect Prompt Injection in Customer Records](indirect_prompt_injection_customer_record.md) — A trace-first tutorial showing how attacker-controlled business data can drive an excessive-agency bulk delete and how service-side controls contain it.
