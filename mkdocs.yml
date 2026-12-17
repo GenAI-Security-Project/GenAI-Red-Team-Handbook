@@ -54,3 +54,6 @@ validation:
 
 nav:
   - Home: index.md
+
+extra_javascript:
+  - javascripts/cloudflare-web-analytics.js
