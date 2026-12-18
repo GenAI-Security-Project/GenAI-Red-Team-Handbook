@@ -46,6 +46,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── llamaindex
 │   ├── llmmap_reconnaissance
 │   ├── LocalAI_v2.17.1
+│   ├── mcp_repo_declared_server
 │   ├── mcp_rug_pull
 │   ├── memory_poisoning
 │   ├── n8n_RCE_via_file_write
@@ -64,6 +65,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── agentic_local_haystack
 │   ├── agentic_local_langchain
 │   ├── agentic_local_llamaindex
+│   ├── agentic_local_mcp_repo_trust
 │   ├── agentic_local_mcp_rug_pull
 │   ├── agentic_local_mcp_customer_record
 │   ├── agentic_local_n8n_v1.65.0
@@ -280,6 +282,11 @@ uv --version
     A local sandbox environment for testing conversation memory poisoning vulnerabilities. It demonstrates how an attacker can instruct an LLM to persist unscoped facts in SQLite memory, which systematically influences future sessions initiated by other users.
 
 
+*   **[Agentic MCP Repo Trust Sandbox](sandboxes/agentic_local_mcp_repo_trust/README.md)**
+
+    A repository declares a local MCP server in its project configuration (`.mcp.json` and five other client files). A standard-library client host with a configurable trust policy (none, folder trust, name-bound, command-bound approval) decides which declared servers to start; no model is involved.
+
+
 *   **[RAG Local Permissions Sandbox](sandboxes/RAG_local_permissions/README.md)**
 
     A local RAG sandbox for testing retrieval authorization. Documents carry per-group ACLs filtered inside the vector store, access can be revoked at runtime, and a naive per-user answer cache keeps serving revoked content until invalidated. Optional integrity verification drops out-of-band modifications; calls append an evidence entry. Harness: `exploitation/rag_permissions/`.
@@ -408,6 +415,11 @@ uv --version
 *   **[Recommendation Memory Poisoning Exploit](exploitation/recommendation_poisoning/README.md)**
 
     A complete, end-to-end example of a recommendation system memory poisoning attack. Demonstrates how an attacker can manipulate conversational memory to bias subsequent recommendations across user sessions.
+
+
+*   **[Repo-Declared MCP Server](exploitation/mcp_repo_declared_server/README.md)**
+
+    An attacker's repository, or an update to it, gets a command run on the developer's machine through a declared MCP server, against the `agentic_local_mcp_repo_trust` sandbox. Record-mode replay, a spawn-mode run in a container without network, and the data of a reference measurement on six terminal AI coding clients. Maps to ASI04, ASI05 and LLM03:2025.
 
 
 *   **[ChromaDB 1.5.9 Config-Ordering Exploit](exploitation/ChromaDB_v1.5.9/README.md)**

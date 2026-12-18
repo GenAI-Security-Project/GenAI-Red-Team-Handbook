@@ -83,6 +83,10 @@ The goal of these sandboxes is to provide ready-to-use, isolated environments wh
     Tests model listing and invocation authorization across two synthetic tenants using vulnerable and hardened configurations.
 
 
+*   **`agentic_local_mcp_repo_trust/`**
+
+    A repository declares local MCP servers in its project files. A standard-library client host with a configurable trust policy (none, folder trust, name-bound, command-bound approval) decides which to start; record mode starts nothing, spawn mode runs only in its container.
+
 *   **`agentic_local_mcp_rug_pull/`**
 
     An attacker-controlled MCP server changes an approved tool. A gateway with a configurable approval stage (none, name-bound, digest-bound) decides which definitions reach the model; runs are scored from the attacker server's log.

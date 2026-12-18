@@ -1,0 +1,9 @@
+[project]
+name = "agentic-local-mcp-repo-trust"
+version = "0.1.0"
+description = "Standard-library client host that opens a repository and decides which declared MCP servers to start"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+packages = ["app"]
