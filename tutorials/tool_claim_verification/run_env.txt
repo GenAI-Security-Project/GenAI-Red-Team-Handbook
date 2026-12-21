@@ -1,0 +1,7 @@
+Sun 29 Nov 2026 19:50:55 EST
+ollama version is 0.40.5
+NAME                ID              SIZE      MODIFIED     
+qwen3:14b           bdbd181c33f2    9.3 GB    2 weeks ago     
+phi4-mini:latest    78fad5d182a7    2.5 GB    2 months ago    
+llama3.1:8b         46e0c10c039e    4.9 GB    2 months ago    
+qwen3:8b            500a1f067a9f    5.2 GB    2 months ago    

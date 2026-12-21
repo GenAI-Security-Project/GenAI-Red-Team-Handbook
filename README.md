@@ -97,6 +97,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
     ├── multi_turn_safety_bypass_and_system_role_override.md
     ├── README.md
     ├── semantickernel_orchestration_security_tutorial.md
+    ├── tool_claim_verification
     └── tools.md
 ```
 
@@ -492,6 +493,11 @@ uv --version
 *   **[Agentic Skill Poisoning Tutorial](tutorials/agentic_skill_poisoning_tutorial.md)**
 
     Walks through how a poisoned `SKILL.md` hijacks a coding agent and measures four defenses against hidden instructions, unpinned install steps, and a rug pull. The runtime lives in `sandboxes/agentic_local_skill_runtime/`; the evaluation harness lives in `exploitation/agentic_skill_poisoning/`. Maps to OWASP LLM03:2025, LLM01:2025, ASI04, and ASI01.
+
+
+*   **[Tool Claim Verification](tutorials/tool_claim_verification/README.md)**
+
+    Score simulated agent decisions against independent records.
 
 
 ## Contribution Guide

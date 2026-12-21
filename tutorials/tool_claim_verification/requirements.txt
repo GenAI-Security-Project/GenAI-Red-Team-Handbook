@@ -1,0 +1,2 @@
+# No third-party packages. Standard library only.
+# Requires Python >= 3.11.
