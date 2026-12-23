@@ -14,14 +14,21 @@ graph LR
     C -->|Open| PR[Pull Request<br /> Against Original Repo]
     PR -->|Merge| A
 ```
+### Documentation-only changes
 
+Before opening a pull request for a documentation change:
+
+- Preview the Markdown and check that headings, lists, and code blocks render correctly.
+- Open any links you added or changed to make sure they lead to the intended pages.
+- In your pull request description, explain what changed and how you checked it.
+  
 ## External Packages and Materials
 
 We should avoid adding materials to the codebase that have not passed public scrutiny via reviews, issues, etc. External packages that have been added to this codebase, before, generally pass that filter, e.g. `garak` and `promptfoo`.
 
 ## Adding New Tutorials and Standalone Code Samples
 
-Tutorials and standalone code samples, not exploiting the sandboxes, may be added to new sudirectories in the `tutorials/` directory.
+Tutorials and standalone code samples, not exploiting the sandboxes, may be added to new subdirectories in the `tutorials/` directory.
 
 Be mindful of the importance of providing a clear path for reproducing the results. Code without proper environment configuration files, model requirements, and/or instructions are not acceptable.
 
