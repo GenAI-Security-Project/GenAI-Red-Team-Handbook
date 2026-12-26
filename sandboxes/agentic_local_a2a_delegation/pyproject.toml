@@ -1,0 +1,23 @@
+[project]
+name = "agentic-local-a2a-delegation"
+version = "0.1.0"
+description = "Local multi-agent A2A delegation security sandbox with progressive PEP/PDP defenses"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "black",
+    "isort",
+    "mypy",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true

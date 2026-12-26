@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+# Logs and runtime audit files
+*.log
+data/*.jsonl
