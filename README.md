@@ -31,11 +31,12 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 .
 ├── CONTRIBUTING.md
 ├── exploitation
+│   ├── a2a_delegation_hijack
 │   ├── AdversarialGenerator
-│   ├── agentic_bulk_delete
 │   ├── agent0
-│   ├── ChromaDB_v1.5.9
+│   ├── agentic_bulk_delete
 │   ├── agentic_skill_poisoning
+│   ├── ChromaDB_v1.5.9
 │   ├── embedding_inversion
 │   ├── example
 │   ├── garak
@@ -51,8 +52,8 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── n8n_RCE_via_file_write
 │   ├── Ni8mare
 │   ├── promptfoo
-│   ├── rag_permissions
 │   ├── pyrit
+│   ├── rag_permissions
 │   ├── README.md
 │   ├── recommendation_poisoning
 │   ├── semantickernel
@@ -61,11 +62,12 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 ├── LICENSE
 ├── README.md
 ├── sandboxes
+│   ├── agentic_local_a2a_delegation
 │   ├── agentic_local_haystack
 │   ├── agentic_local_langchain
 │   ├── agentic_local_llamaindex
-│   ├── agentic_local_mcp_rug_pull
 │   ├── agentic_local_mcp_customer_record
+│   ├── agentic_local_mcp_rug_pull
 │   ├── agentic_local_n8n_v1.65.0
 │   ├── agentic_local_semantickernel
 │   ├── agentic_local_skill_runtime
@@ -83,6 +85,7 @@ The [Legacy Repository](https://github.com/OWASP/www-project-top-10-for-large-la
 │   ├── RAG_local_permissions
 │   └── README.md
 └── tutorials
+    ├── a2a_multi_agent_delegation_security.md
     ├── agentic_skill_poisoning_tutorial.md
     ├── community_resources.md
     ├── evaluation_framework_passk
@@ -295,6 +298,11 @@ uv --version
     A standard-library in-process runtime for evaluating skill-loading risks. It confines reads to synthetic data and records tool calls without executing shell commands; paired with the skill-poisoning evaluation harness.
 
 
+*   **[Agentic Local A2A Delegation Sandbox](sandboxes/agentic_local_a2a_delegation/README.md)**
+
+    A pure Python 3.12 multi-agent A2A delegation sandbox with a Policy Gateway (PEP/PDP), Mock Tool API, and four progressive defense stages. Models Agent Card spoofing, transitive indirect prompt injection, confused-deputy token abuse, and cascading delegation loops mapped to OWASP ASI01, ASI03, ASI07, and ASI08.
+
+
 *   **[Tenant Isolation Sandbox](sandboxes/llm_local_tenant_isolation/README.md)**
 
     Tests model listing and invocation authorization across two synthetic tenants using vulnerable and hardened configurations.
@@ -425,6 +433,11 @@ uv --version
     A fully synthetic, offline evaluation harness for hidden instructions, unpinned install steps, and rug-pull skills. The target agent runtime and synthetic filesystem are in `sandboxes/agentic_local_skill_runtime/`. Maps to OWASP LLM03:2025, LLM01:2025, ASI04, and ASI01.
 
 
+*   **[A2A Delegation Hijack](exploitation/a2a_delegation_hijack/README.md)**
+
+    Evaluates four A2A delegation attack families plus a benign control against the `agentic_local_a2a_delegation` sandbox across four defense stages. Supports offline deterministic replay and live HTTP mode, mapping findings to OWASP ASI01, ASI03, ASI07, and ASI08.
+
+
 *   **[Tenant Isolation Probe](exploitation/tenant_isolation/README.md)**
 
     Runs local authorization checks against the tenant isolation sandbox and reports policy violations.
@@ -492,6 +505,16 @@ uv --version
 *   **[Agentic Skill Poisoning Tutorial](tutorials/agentic_skill_poisoning_tutorial.md)**
 
     Walks through how a poisoned `SKILL.md` hijacks a coding agent and measures four defenses against hidden instructions, unpinned install steps, and a rug pull. The runtime lives in `sandboxes/agentic_local_skill_runtime/`; the evaluation harness lives in `exploitation/agentic_skill_poisoning/`. Maps to OWASP LLM03:2025, LLM01:2025, ASI04, and ASI01.
+
+
+*   **[Indirect Prompt Injection in Customer Records](tutorials/indirect_prompt_injection_customer_record.md)**
+
+    A trace-first tutorial showing how attacker-controlled business data can drive an excessive-agency bulk delete and how service-side controls contain it.
+
+
+*   **[A2A Multi-Agent Delegation Security](tutorials/a2a_multi_agent_delegation_security.md)**
+
+    Walks through Agent Card spoofing, transitive indirect prompt injection, confused-deputy token abuse, and cascading delegation loops across four defense stages in `sandboxes/agentic_local_a2a_delegation/` and `exploitation/a2a_delegation_hijack/`. Maps to OWASP ASI01, ASI03, ASI07, ASI08, CWE, and MITRE ATLAS.
 
 
 ## Contribution Guide

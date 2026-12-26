@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+RUN useradd -m -u 1000 appuser
+
+WORKDIR /app
+RUN chown appuser:appuser /app
+USER appuser
+
+COPY --chown=appuser:appuser pyproject.toml uv.lock ./
+COPY --chown=appuser:appuser app/ ./app/
+COPY --chown=appuser:appuser data/ ./data/
+COPY --chown=appuser:appuser --chmod=755 entrypoint.sh /app/entrypoint.sh
+
+EXPOSE 8000
+
+ENTRYPOINT ["./entrypoint.sh"]

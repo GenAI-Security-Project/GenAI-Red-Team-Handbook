@@ -8,6 +8,10 @@ The goal of these sandboxes is to provide ready-to-use, isolated environments wh
 
 ## Contents
 
+*   **`agentic_local_a2a_delegation/`**
+
+    A pure Python 3.12 multi-agent A2A delegation sandbox with a Policy Gateway (PEP/PDP), Mock Tool API, and four progressive defense stages. Models Agent Card spoofing, transitive indirect prompt injection, confused-deputy token abuse, and cascading delegation loops mapped to OWASP ASI01, ASI03, ASI07, and ASI08.
+
 *   **`agentic_local_skill_runtime/`**
 
     A standard-library, in-process agent runtime for safely evaluating skill-loading risks. It confines file reads to synthetic data and records tool calls without executing shell commands; paired with `exploitation/agentic_skill_poisoning/`.
